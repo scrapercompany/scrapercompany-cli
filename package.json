@@ -1,7 +1,7 @@
 {
   "name": "@scrapercompany/cli",
   "version": "0.1.0",
-  "description": "Official CLI for the ScraperCompany API: scrape any URL, run SERP and Google Hotels queries, explore all 598 endpoints offline, and call any endpoint from your terminal. Zero runtime dependencies.",
+  "description": "Official CLI for the ScraperCompany API: scrape any URL, run SERP and Google Hotels queries, explore all 639 endpoints offline, and call any endpoint from your terminal. Zero runtime dependencies.",
   "keywords": [
     "scrapercompany",
     "cli",

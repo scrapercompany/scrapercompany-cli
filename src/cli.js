@@ -12,7 +12,7 @@ import { findEndpoint, loadEndpoints, searchEndpoints } from './endpoints.js';
 import { formatData, formatTable } from './format.js';
 import { apiRequest, CLI_VERSION } from './http.js';
 
-const ROOT_HELP = `scrapercompany (sc) v${CLI_VERSION} — Official CLI for the ScraperCompany API (598 endpoints)
+const ROOT_HELP = `scrapercompany (sc) v${CLI_VERSION} — Official CLI for the ScraperCompany API (639 endpoints)
 
 Usage:
   scrapercompany <command> [options]
@@ -23,8 +23,8 @@ Commands:
   serp <query>                   Search Google SERP (POST /v1/google/search)
   hotels search <name>           Find a Google Hotels property token
   hotels calendar <token>        Fetch live Google Hotels rate calendar
-  call <METHOD> <PATH>           Call any of the 598 API endpoints directly
-  endpoints search <query>       Search all 598 endpoints offline
+  call <METHOD> <PATH>           Call any of the 639 API endpoints directly
+  endpoints search <query>       Search all 639 endpoints offline
   endpoints info <slug>          Show schema, parameters & examples for an endpoint
   endpoints list                 List endpoints (filter with --group)
   credits                        Show remaining credit balance & recent usage

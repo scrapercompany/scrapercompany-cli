@@ -1,10 +1,10 @@
 # `@scrapercompany/cli`
 
-Official zero-dependency CLI for the [ScraperCompany API](https://scrapercompany.com) — scrape any URL, run Google SERP & Google Hotels queries, explore all **598 endpoints offline**, and call any endpoint directly from your terminal.
+Official zero-dependency CLI for the [ScraperCompany API](https://scrapercompany.com) — scrape any URL, run Google SERP & Google Hotels queries, explore all **639 endpoints offline**, and call any endpoint directly from your terminal.
 
 - **Node.js 18+ built-in `fetch`**, zero runtime dependencies.
 - Both `scrapercompany` and short `sc` binary aliases.
-- Bundled offline index of all 598 API endpoints (`endpoints search` / `endpoints info`).
+- Bundled offline index of all 639 API endpoints (`endpoints search` / `endpoints info`).
 - Native `json`, `jsonl`, and `csv` output formatting for piping into `jq`, DuckDB, or spreadsheets.
 
 ## Install
@@ -46,14 +46,14 @@ scrapercompany hotels search "Hilton Chicago" --city Chicago
 scrapercompany hotels calendar ChUIoben2Mv6-CYaCi9tLzA3czVwbjQQAQ --days 90 --format csv
 ```
 
-### Call any of the 598 endpoints
+### Call any of the 639 endpoints
 
 ```bash
 scrapercompany call POST /v1/zillow/search -d '{"location":"Austin, TX"}' --format jsonl
 scrapercompany call GET /v1/datasets --query limit=10 --sandbox
 ```
 
-### Explore all 598 endpoints offline
+### Explore all 639 endpoints offline
 
 ```bash
 scrapercompany endpoints search shopify

@@ -63,9 +63,9 @@ afterEach(() => {
 });
 
 describe('endpoints offline index', () => {
-  it('bundles all 598 endpoints and supports search + info', async () => {
+  it('bundles all 639 endpoints and supports search + info', async () => {
     const all = loadEndpoints();
-    assert.equal(all.length, 598);
+    assert.equal(all.length, 639);
 
     const zillow = searchEndpoints('zillow');
     assert.ok(zillow.length >= 2);
