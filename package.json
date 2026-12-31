@@ -1,0 +1,43 @@
+{
+  "name": "@scrapercompany/cli",
+  "version": "0.1.0",
+  "description": "Official CLI for the ScraperCompany API: scrape any URL, run SERP and Google Hotels queries, explore all 598 endpoints offline, and call any endpoint from your terminal. Zero runtime dependencies.",
+  "keywords": [
+    "scrapercompany",
+    "cli",
+    "web scraping",
+    "serp api",
+    "google hotels",
+    "hotel rates",
+    "markdown",
+    "scraper"
+  ],
+  "homepage": "https://scrapercompany.com",
+  "bugs": {
+    "url": "https://scrapercompany.com/contact"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/scrapercompany/scrapercompany-cli.git"
+  },
+  "license": "MIT",
+  "author": "ScraperCompany (https://scrapercompany.com)",
+  "type": "module",
+  "bin": {
+    "scrapercompany": "./bin/scrapercompany.js",
+    "sc": "./bin/scrapercompany.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --test test/*.test.js"
+  }
+}
