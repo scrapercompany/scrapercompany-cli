@@ -22,6 +22,14 @@ export class CliApiError extends Error {
   }
 }
 
+/** `/v1/calendar` -> `/v1/sandbox/calendar`: free sample data. A header cannot do this, only the path. */
+export function sandboxPath(path) {
+  const p = path.startsWith('/') ? path : `/${path}`;
+  if (p === '/v1/sandbox' || p.startsWith('/v1/sandbox/')) return p;
+  if (!p.startsWith('/v1/')) throw new Error(`--sandbox works with /v1/ endpoints, not "${path}".`);
+  return `/v1/sandbox/${p.slice('/v1/'.length)}`;
+}
+
 export async function apiRequest({
   method,
   path,
@@ -36,7 +44,7 @@ export async function apiRequest({
   if (!fetchImpl) {
     throw new Error('Global fetch is unavailable. Node.js 18 or newer is required.');
   }
-  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  const cleanPath = sandbox ? sandboxPath(path) : path.startsWith('/') ? path : `/${path}`;
   const url = new URL(baseUrl.replace(/\/+$/, '') + cleanPath);
   if (query && typeof query === 'object') {
     for (const [k, v] of Object.entries(query)) {
@@ -53,8 +61,8 @@ export async function apiRequest({
     accept: 'application/json',
     'user-agent': `scrapercompany-cli/${CLI_VERSION} (node/${process.versions.node})`,
   });
-  if (apiKey) headers.set('x-api-key', apiKey);
-  if (sandbox) headers.set('x-sandbox', 'true');
+  // The sandbox needs no key, so none is sent there.
+  if (apiKey && !sandbox) headers.set('x-api-key', apiKey);
   if (extraHeaders) {
     for (const [k, v] of Object.entries(extraHeaders)) headers.set(k, v);
   }

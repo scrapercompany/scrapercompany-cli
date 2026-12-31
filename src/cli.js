@@ -365,7 +365,7 @@ Options:
   -d, --data '<json>'            JSON request body
   -q, --query <k=v>              Query parameter (repeatable)
   -H, --header <Key: Value>      Extra HTTP header (repeatable)
-  --sandbox                      Send X-Sandbox: true header (free sandbox call)
+  --sandbox                      Free sample data from /v1/sandbox, no key needed
   --format, -f <json|jsonl|csv>  Output format (default: json)
   --out, -o <file>               Write output to file
 `,

@@ -193,7 +193,7 @@ describe('scrape, serp, hotels, call, credits commands', () => {
     assert.match(c.stdout, /stay_date,rate\n2027-01-01,199/);
   });
 
-  it('call sends custom method, path, JSON body, query params, and --sandbox header', async () => {
+  it('call sends custom method, path, JSON body, query params, and --sandbox path', async () => {
     const { fetchImpl, seen } = makeMockFetch(() => jsonResp({ items: [{ id: 1, name: 'Test' }] }));
     const res = await capture(
       [
@@ -212,11 +212,25 @@ describe('scrape, serp, hotels, call, credits commands', () => {
     );
     assert.equal(res.code, 0);
     assert.equal(seen[0].method, 'POST');
-    assert.equal(seen[0].url.pathname, '/v1/zillow/search');
+    assert.equal(seen[0].url.pathname, '/v1/sandbox/zillow/search');
     assert.equal(seen[0].url.searchParams.get('limit'), '5');
-    assert.equal(seen[0].headers.get('x-sandbox'), 'true');
     assert.deepEqual(seen[0].body, { location: 'Austin, TX' });
     assert.deepEqual(JSON.parse(res.stdout.trim()), { id: 1, name: 'Test' });
+  });
+
+  it('--sandbox never sends the API key or reaches a paid endpoint', async () => {
+    const { fetchImpl, seen } = makeMockFetch(() => jsonResp({ sandbox: true }));
+    for (const path of ['/v1/calendar', 'v1/calendar', '/v1/sandbox/calendar']) {
+      const res = await capture(['call', 'POST', path, '-d', '{}', '--sandbox', '--api-key', 'sk_test'], { fetchImpl });
+      assert.equal(res.code, 0);
+    }
+    const outside = await capture(['call', 'GET', '/health', '--sandbox'], { fetchImpl });
+    assert.notEqual(outside.code, 0);
+    assert.equal(seen.length, 3);
+    for (const call of seen) {
+      assert.equal(call.url.pathname, '/v1/sandbox/calendar');
+      assert.equal(call.headers.get('x-api-key'), null);
+    }
   });
 
   it('credits fetches /v1/billing and displays balance summary', async () => {
